@@ -31,11 +31,11 @@
         "locator": "Section Six, page 16, the conjecture following the numerical tests. The configuration space and amplitude are defined in Section Two, pages 3 through 5.",
         "path": "README.md",
         "prior_credit": "Joseph Malkoun proposed the connected graph inequality. His Proposition Four point Three proves the bound for stars, and his Theorem Four point Four proves it for paths on two through five vertices.",
-        "revision": "d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
-        "sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538"
+        "revision": "41c99a331cbc68d4c9597efc19e6d143943672b0",
+        "sha256": "38e18bd053cce8e21f98f5d7989ba4c70850869f757602ac194fa29663dc23b8"
       },
       "state": "preparing",
-      "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
+      "target_digest": "e0023b248722f555f887c1bd065223fdebce11196a74b2b24257823f0cb5b5eb"
     }
   }
 }
