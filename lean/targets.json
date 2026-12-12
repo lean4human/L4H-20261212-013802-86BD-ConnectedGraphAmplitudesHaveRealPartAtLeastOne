@@ -24,6 +24,30 @@
           "value": "实部下界若成立，树的猜想就可推广到含环的连通图。结合振幅在不交并下的乘法性，还可推出所有有限简单图的振幅模下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes the empty graph. The single-vertex graph has one dart permutation and empty edge products, with amplitude one. Nonadjacent vertices may coincide in every admissible graph.",
+        "correspondence": {
+          "conclusion": "Each connected graph and every admissible configuration have amplitude with real part at least one.",
+          "correspondence": "Finite ordinal labels encode the vertices. The two component equations express the positive one Pauli eigenvector condition. The edge contractions give the original quotient by phase and orientation independence.",
+          "definitions": "Section Two defines the graph configuration space, Pauli eigenvectors, source-preserving permutations and alternating two-column contractions. Its equations seven through nine and thirteen expand to the normalized quotient.",
+          "hypotheses": "The finite undirected simple graph is connected. Each adjacent pair has distinct positions in real three-space, and the positions of nonadjacent vertices can coincide.",
+          "reviewer": "site-review-835OvccX6OZWi8sszlJY1AoK1MBz_L7_0c1YURx1qJs",
+          "scope": "The claim spans arbitrarily large connected graphs, including those with cycles, and all admissible placements beyond the distinct-point samples of page sixteen. The tree, matrix and modulus conjectures have separate source statements.",
+          "source_statement": "Joseph Malkoun twice asks on page sixteen of the third arXiv version whether the amplitude has real part at least one for every configuration of a connected graph."
+        },
+        "dependencies": "Mathlib provides simple graphs, finite sets and permutations, real square roots and complex arithmetic. The source definitions specify the quotient and explain its phase and orientation independence.",
+        "domains": "The placement is a map from a finite set to three real coordinates, and a spinor has two complex components. The normalized amplitude is complex and its real part lies in the ordered real field.",
+        "evidence": {
+          "audit_sha256": "9370be4bc4d3fd11df857ce60295aadbefbb94bd65e35d04e087a4f54657535a",
+          "owner_pull_request": 2,
+          "proposal_sha256": "b51dec118080bb62ccd4938bce6e978946542e8f2bba5e0eb151b94059756ecf"
+        },
+        "nonvacuity": "A single edge with two distinct positions is an admissible example. Every unit edge direction gives a Hermitian matrix with a positive one eigenline, so a unit spinor family exists on the finite dart set of every admissible placement.",
+        "preparer": "site-publication-41c99a331cbc68d4c9597efc19e6d143943672b0",
+        "reviewer": "site-review-835OvccX6OZWi8sszlJY1AoK1MBz_L7_0c1YURx1qJs",
+        "source_sha256": "38e18bd053cce8e21f98f5d7989ba4c70850869f757602ac194fa29663dc23b8",
+        "target_digest": "e0023b248722f555f887c1bd065223fdebce11196a74b2b24257823f0cb5b5eb"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "41c99a331cbc68d4c9597efc19e6d143943672b0",
         "sha256": "38e18bd053cce8e21f98f5d7989ba4c70850869f757602ac194fa29663dc23b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e0023b248722f555f887c1bd065223fdebce11196a74b2b24257823f0cb5b5eb"
     }
   }

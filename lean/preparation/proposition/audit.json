@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness excludes the empty graph. A single vertex has no adjacency constraints, and nonadjacent vertices may coincide.",
+      "clause": "graph-and-configuration",
+      "conclusion": "The real-part inequality ranges over the connected graphs and configuration spaces specified by the source.",
+      "definitions": "A finite ordinal labels the vertex set, the simple graph adjacency is symmetric and irreflexive, and three real coordinates represent each position.",
+      "dependencies": "Relabeling the finite vertex set transports the placements and preserves the amplitude, in agreement with Corollary Two point Three.",
+      "hypotheses": "Connectedness is required, and distinctness of images is needed for adjacent vertices. Distinct nonadjacent vertices may share a position.",
+      "nonvacuity": "A single edge whose endpoints occupy two distinct real positions satisfies the assumptions. Injective placements are available on all finite vertex sets.",
+      "quantifiers": "The target quantifies every finite number of vertices, every connected simple graph on those vertices, and every admissible placement.",
+      "scope_and_credit": "Section Two gives the configuration domain. Connectedness comes from the author’s explicit conjecture in Section Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges there are no darts and the identity is the sole permutation. With one edge the two darts have distinct sources.",
+      "clause": "darts-reversal-and-permutations",
+      "conclusion": "The contraction indices and permitted permutations match the dart set and source-preserving group of the paper.",
+      "definitions": "The adjacency subtype defines ordered pairs. Reversal exchanges the two endpoints, and the finite permutation enumeration is filtered by source preservation.",
+      "dependencies": "Section Two on page four supplies the dart set, the permutation group and the right permutation action used in contraction.",
+      "hypotheses": "Symmetric adjacency provides the reversed dart witness. Irreflexivity makes the two endpoints of every dart distinct.",
+      "nonvacuity": "The identity always preserves each source and is included in the enumeration, including on the empty dart set.",
+      "quantifiers": "The darts exhaust all ordered adjacent pairs. The target sums over every permutation of the dart set that preserves the first vertex of each dart.",
+      "scope_and_credit": "The correction concerns the adjacency proof within the reversed dart. Its ordered endpoints and the resulting permutation scope agree with the original manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reverse darts have opposite directions. Their Hermitian matrices are negatives of each other, giving the two orthogonal eigenlines.",
+      "clause": "directions-and-spinors",
+      "conclusion": "The squared norm constraint and the two eigenvector equations reproduce the manuscript with the same off-diagonal signs.",
+      "definitions": "Target minus source is divided by the square root of the sum of all three squared components. The two complex equations expand the Pauli eigenvector equation.",
+      "dependencies": "Equations one through five in Section Two give the three Pauli matrices, the normalized direction and the eigenvector condition.",
+      "hypotheses": "Edge endpoint positions are distinct, so some displacement component is nonzero and the Euclidean norm of the displacement is positive.",
+      "nonvacuity": "Each unit direction gives a Hermitian matrix with eigenvalues one and minus one. A positive one eigenvector can be normalized.",
+      "quantifiers": "The formal implication covers every family with a normalized positive one eigenvector at each ordered edge.",
+      "scope_and_credit": "The original paper selects a normalized spinor for each dart. The formal universal quantifier expresses the same value because phases cancel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bracket vanishes on equal arguments. If the edge set is empty, its product evaluates to the multiplicative identity.",
+      "clause": "orientation-and-bracket",
+      "conclusion": "The two bracket terms have the sign and order of the alternating form in the source. Each undirected edge appears once in every product.",
+      "definitions": "The source label smaller than the target label picks the representative dart. The difference of the ordered cross products is the two-column determinant.",
+      "dependencies": "Equation seven specifies the alternating form and the text before equation eight describes the edge orientation.",
+      "hypotheses": "Each edge has two distinct darts, so the strict total order of vertex labels picks one representative.",
+      "nonvacuity": "The vertex labels always supply an orientation for a finite simple graph. The bracket of the two standard basis vectors is one.",
+      "quantifiers": "The orientation selects exactly one dart on each edge. The alternating bracket applies to every pair of two-component complex vectors.",
+      "scope_and_credit": "Malkoun allows an arbitrary orientation of the undirected edges. Fixing it by vertex order chooses one orientation within that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the one-vertex graph the identity contributes one empty product and the denominator is one, giving amplitude one.",
+      "clause": "normalized-amplitude",
+      "conclusion": "The right action puts the spinor of the permuted dart at the location being contracted. The second location reverses before applying the permutation.",
+      "definitions": "The numerator sums the permuted products and the denominator uses unpermuted brackets with the same edge orientation.",
+      "dependencies": "The quotient expands equations seven through nine and thirteen. Equation twelve defines the same amplitude using the alternating tensor.",
+      "hypotheses": "Opposite unit spinors are orthogonal, so each denominator bracket is nonzero and the product has a nonzero value.",
+      "nonvacuity": "Every eligible spinor family yields a well-defined ordinary complex quotient because opposite unit eigenvectors are linearly independent.",
+      "quantifiers": "Under any eligible spinor family, each source-preserving permutation contributes one term and each preferred edge direction gives one bracket factor in each product.",
+      "scope_and_credit": "The sum contains all source-preserving permutations with unit coefficients. The denominator is Malkoun’s original edge normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges there are no phase or orientation choices. On a single edge both products use the same bracket.",
+      "clause": "choice-independence",
+      "conclusion": "Phase factors and orientation signs appear with the same multiplicity in each numerator term and the denominator, so they cancel.",
+      "definitions": "A phase change scales one spinor by a complex unit and an orientation flip reverses the two arguments of each corresponding bracket.",
+      "dependencies": "Equation eight removes phases, and the discussion of equations twelve and thirteen gives the sign cancellation under reorientation.",
+      "hypotheses": "Every positive one eigenspace is a complex line. Every dart occurs once in each term because reversal pairs the darts and the permutation is bijective.",
+      "nonvacuity": "An orientation and an eligible spinor family exist for each configuration. Their quotient thus gives a definite complex amplitude.",
+      "quantifiers": "The quotient is invariant across all unit eigenvector choices of a fixed placement and across all choices of one direction per edge.",
+      "scope_and_credit": "Choice independence connects the manuscript’s amplitude to the target’s fixed choice of orientation and universal spinor quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-vertex graph gives equality. The problem includes connected graphs with cycles and the source discusses failure with disconnected graphs.",
+      "clause": "universal-real-part-bound",
+      "conclusion": "The positive direction states one less than or equal to the real part, which is the author’s real-part lower bound.",
+      "definitions": "The target takes the real part of the complex quotient by the edge normalization. The lower endpoint one is in the real field.",
+      "dependencies": "The final inequality comes from both statements on page sixteen. Its complex amplitude is defined in Section Two.",
+      "hypotheses": "Connectedness, separation of adjacent endpoints and the defining conditions on spinors are the exact premises of the formal implication.",
+      "nonvacuity": "Connected graphs have admissible examples. Phase independence makes the inequality on any chosen family equivalent to the universally quantified form.",
+      "quantifiers": "The graph, placement and eligible spinor family are universally quantified. The graph can have any finite number of vertices consistent with connectedness.",
+      "scope_and_credit": "Joseph Malkoun proposed the conjecture. His established star and short-path cases give partial results, and the related matrix conjecture has its own statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b51dec118080bb62ccd4938bce6e978946542e8f2bba5e0eb151b94059756ecf",
+  "repository": "lean4human/L4H-20261212-013802-86BD-ConnectedGraphAmplitudesHaveRealPartAtLeastOne",
+  "reviewer_operation": "site-review-835OvccX6OZWi8sszlJY1AoK1MBz_L7_0c1YURx1qJs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover every condition and constituent of the page sixteen conjecture. They account for connected finite simple graphs, adjacent-vertex separation, both darts of each edge, the source-preserving group, the unit spinors for normalized edge directions, the alternating contractions, nonzero normalization, phase and orientation independence, and the universal comparison of the real part with one. The graph and configuration scope follows pages three and sixteen, and the quotient follows equations seven through nine and thirteen.",
+  "source_digest": "38e18bd053cce8e21f98f5d7989ba4c70850869f757602ac194fa29663dc23b8",
+  "target_id": "proposition"
+}
