@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be any connected finite undirected simple graph. A configuration $x\\in C_G(\\mathbb R^3)$ is a map $x\\colon V\\to\\mathbb R^3$ such that $x(u)\\ne x(v)$ for every $\\{u,v\\}\\in E$. Nonadjacent vertices may coincide.",
+      "id": "graph-and-configuration",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    ∀ (x : Fin n → Fin 3 → ℝ), (∀ i j, G.Adj i j → x i ≠ x j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_G$ be the set of ordered pairs $(u,v)$ with $\\{u,v\\}\\in E$. For $d=(u,v)\\in S_G$, write $\\bar d=(v,u)$ and set $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose $\\psi_d\\in\\mathbb C^2$ of norm one satisfying\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$\nLet $P_G$ be the group of permutations of $S_G$ that preserve the first vertex of every pair.",
+      "id": "darts-reversal-and-permutations",
+      "lean_fragment": "      let Dart := {d : Fin n × Fin n // G.Adj d.1 d.2}\n      letI : Fintype Dart := Fintype.ofFinite Dart\n      let reverse : Dart → Dart := fun d => ⟨(d.val.2, d.val.1), G.symm d.property⟩\n      let orientedEdges : Finset Dart :=\n        Finset.univ.filter (fun d => d.val.1 < d.val.2)\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter (fun σ => ∀ d : Dart, (σ d).val.1 = d.val.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d=(u,v)\\in S_G$, write $\\bar d=(v,u)$ and set $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose $\\psi_d\\in\\mathbb C^2$ of norm one satisfying\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$",
+      "id": "directions-and-spinors",
+      "lean_fragment": "      let displacement : Dart → Fin 3 → ℝ := fun d k => x d.val.2 k - x d.val.1 k\n      let direction : Dart → Fin 3 → ℝ := fun d k =>\n        displacement d k / Real.sqrt\n          (displacement d 0 ^ 2 + displacement d 1 ^ 2 + displacement d 2 ^ 2)\n      let isUnitSpinor : Dart → (ℂ × ℂ) → Prop := fun d z =>\n        let a := Complex.ofReal (direction d 0)\n        let b := Complex.ofReal (direction d 1)\n        let c := Complex.ofReal (direction d 2)\n        Complex.normSq z.1 + Complex.normSq z.2 = 1 ∧\n          c * z.1 + (a - Complex.I * b) * z.2 = z.1 ∧\n          (a + Complex.I * b) * z.1 - c * z.2 = z.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a set $\\Delta\\subseteq S_G$ containing one direction for each edge. For column vectors $z,w\\in\\mathbb C^2$, put $\\omega(z,w)=z_1w_2-z_2w_1$.",
+      "id": "edge-orientation-and-bilinear-form",
+      "lean_fragment": "      let orientedEdges : Finset Dart :=\n        Finset.univ.filter (fun d => d.val.1 < d.val.2)\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter (fun σ => ∀ d : Dart, (σ d).val.1 = d.val.1)\n      let displacement : Dart → Fin 3 → ℝ := fun d k => x d.val.2 k - x d.val.1 k\n      let direction : Dart → Fin 3 → ℝ := fun d k =>\n        displacement d k / Real.sqrt\n          (displacement d 0 ^ 2 + displacement d 1 ^ 2 + displacement d 2 ^ 2)\n      let isUnitSpinor : Dart → (ℂ × ℂ) → Prop := fun d z =>\n        let a := Complex.ofReal (direction d 0)\n        let b := Complex.ofReal (direction d 1)\n        let c := Complex.ofReal (direction d 2)\n        Complex.normSq z.1 + Complex.normSq z.2 = 1 ∧\n          c * z.1 + (a - Complex.I * b) * z.2 = z.1 ∧\n          (a + Complex.I * b) * z.1 - c * z.2 = z.2\n      let bracket : (ℂ × ℂ) → (ℂ × ℂ) → ℂ := fun u v => u.1 * v.2 - u.2 * v.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The amplitude is\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n      \\prod_{d\\in\\Delta}\\omega(\\psi_{\\sigma(d)},\\psi_{\\sigma(\\bar d)})}\n     {\\displaystyle\\prod_{d\\in\\Delta}\\omega(\\psi_d,\\psi_{\\bar d})}.\n$$\nFor each edge the opposite directions give orthogonal unit vectors, so the denominator is nonzero. The ratio is independent of the choices of spinor phases and edge directions.",
+      "id": "normalized-amplitude",
+      "lean_fragment": "      let bracket : (ℂ × ℂ) → (ℂ × ℂ) → ℂ := fun u v => u.1 * v.2 - u.2 * v.1\n      ∀ (ψ : Dart → ℂ × ℂ), (∀ d, isUnitSpinor d (ψ d)) →\n        let numerator := sourcePermutations.sum (fun σ =>\n          orientedEdges.prod (fun d => bracket (ψ (σ d)) (ψ (σ (reverse d)))))\n        let denominator := orientedEdges.prod (fun d => bracket (ψ d) (ψ (reverse d)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\operatorname{Re} A_G(x)\\ge 1$ for every connected finite undirected simple graph $G$ and every $x\\in C_G(\\mathbb R^3)$?",
+      "id": "universal-real-part-bound",
+      "lean_fragment": "        (1 : ℝ) ≤ Complex.re (numerator / denominator)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
+  "reading": {
+    "en": {
+      "contribution": "The formalization presents the configuration space using three real coordinates at each vertex. It defines the complex amplitude by summing over permutations of directed edges that preserve their starting vertices, using unit Pauli spinors and normalizing by the product of the original edge determinants.",
+      "credit": "Joseph Malkoun posed the connected graph conjecture in Section Six of the third arXiv version of Finite graphs and configurations of points. He proved the bound for star graphs and for paths on two through five vertices earlier in the article.",
+      "motivation": "Malkoun asks whether every connected finite simple graph has amplitude with real part at least one at every allowed configuration. The numerical tests motivate this strengthening of the conjecture for trees. Together with the product law on disjoint unions, a positive answer would imply the modulus bound for all finite simple graphs.",
+      "statement": "For a configuration $x$ of a graph $G$, define $A_G(x)$ as follows. Let $S_G$ be the set of ordered pairs $(u,v)$ with $\\{u,v\\}\\in E$. For $d=(u,v)\\in S_G$, write $\\bar d=(v,u)$ and set $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose $\\psi_d\\in\\mathbb C^2$ of norm one satisfying\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$\nLet $P_G$ be the group of permutations of $S_G$ that preserve the first vertex of every pair. Choose a set $\\Delta\\subseteq S_G$ containing one direction for each edge. For column vectors $z,w\\in\\mathbb C^2$, put $\\omega(z,w)=z_1w_2-z_2w_1$. The amplitude is\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n      \\prod_{d\\in\\Delta}\\omega(\\psi_{\\sigma(d)},\\psi_{\\sigma(\\bar d)})}\n     {\\displaystyle\\prod_{d\\in\\Delta}\\omega(\\psi_d,\\psi_{\\bar d})}.\n$$\nFor each edge the opposite directions give orthogonal unit vectors, so the denominator is nonzero. The ratio is independent of the choices of spinor phases and edge directions.\n\nIs $\\operatorname{Re} A_G(x)\\ge 1$ for every connected finite undirected simple graph $G$ and every $x\\in C_G(\\mathbb R^3)$?",
+      "title": "Malkoun’s real-part lower bound for connected graph amplitudes"
+    },
+    "zh": {
+      "contribution": "形式化用三个实坐标表示每个顶点的位置，用单位泡利旋量计算边的行列式，并对保持有向边起点的全部置换求和。振幅以各条边在置换前的行列式乘积作归一化。",
+      "credit": "Joseph Malkoun 在《有限图与点的构型》预印本第三版第六节提出连通图猜想。他在同文第四节证明了星形图和二至五个顶点的路径的实部下界。",
+      "motivation": "Malkoun 在数值检验后猜想，任意连通有限简单图在每个允许构型下的振幅实部均至少为一。这将树的实部下界推广到含环的连通图。若猜想成立，再结合振幅在不交并下的乘法性，即可推出所有有限简单图的振幅模下界。",
+      "statement": "对图 $G$ 的构型 $x$，如下定义 $A_G(x)$。令 $S_G$ 为所有满足 $\\{u,v\\}\\in E$ 的有序对 $(u,v)$ 的集合。对于 $d=(u,v)\\in S_G$，记 $\\bar d=(v,u)$，并令 $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$。选取单位向量 $\\psi_d\\in\\mathbb C^2$，使其满足\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$\n令 $P_G$ 为 $S_G$ 上保持每个有序对起点的置换群。选取集合 $\\Delta\\subseteq S_G$，使每条边恰有一个方向在其中。对列向量 $z,w\\in\\mathbb C^2$，令 $\\omega(z,w)=z_1w_2-z_2w_1$。图振幅为\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n      \\prod_{d\\in\\Delta}\\omega(\\psi_{\\sigma(d)},\\psi_{\\sigma(\\bar d)})}\n     {\\displaystyle\\prod_{d\\in\\Delta}\\omega(\\psi_d,\\psi_{\\bar d})}.\n$$\n同一条边的两个方向给出相互正交的单位向量，因此分母非零。该比值与旋量相位和边方向的选取无关。\n\n对每个连通有限无向简单图 $G$ 和每个 $x\\in C_G(\\mathbb R^3)$，是否都有 $\\operatorname{Re} A_G(x)\\ge 1$？",
+      "title": "Malkoun 的连通图振幅实部下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013802-86BD-ConnectedGraphAmplitudesHaveRealPartAtLeastOne",
+  "review_scope": {
+    "boundary_cases": "For a connected graph with one vertex the empty edge products equal one. The empty graph contributes no connected instance and would give amplitude one under the same product convention. Nonadjacent vertices may coincide.",
+    "correspondence": {
+      "conclusion": "The real part of the normalized complex amplitude is at least one for each admissible configuration of every connected finite simple graph.",
+      "correspondence": "The ordered vertex subtype, reversal and source-preserving filter realize the dart combinatorics. The complex component equations expand the Pauli eigenvector equation, and the products of brackets are the ordered edge contractions.",
+      "definitions": "Section Two fixes the graph configuration space, the directed edges, the Pauli spinors, and the normalized symmetrization followed by edge contraction. The target writes the same operation as a ratio of finite sums and products.",
+      "hypotheses": "The graph is connected, finite, undirected and simple, and the endpoints of every edge have different positions. The pointwise spinor guard states the unit norm and eigenvalue-one equations needed to compute the amplitude.",
+      "reviewer": "site-review-3Q1XYAZo8DYR70NtWDJn6tmwJn_rVO5ch_9Ay4L9CsM",
+      "scope": "The statement ranges over all finite sizes and all allowed placements. Malkoun poses it as a conjecture about connected graphs, with the tree conjecture as a restriction and the modulus and nonvanishing conjectures as separate claims.",
+      "source_statement": "The fixed source is Joseph Malkoun’s third arXiv version, Section Six, page sixteen. The connected graph real-part inequality follows the numerical tests and is posed again after the disjoint-union argument."
+    },
+    "dependencies": "The target imports Mathlib. The source correspondence uses Section Two for the spinors and contractions and Corollary Two point Three for relabeling. The inequality is the open question in Section Six.",
+    "domains": "The finite label set represents arbitrary finite vertices. Placements are triples of real numbers, and the unit spinors are pairs of complex numbers.",
+    "nonvacuity": "Any connected finite simple graph has a configuration from distinct vertex labels on a line. Every allowed configuration admits unit spinors by the eigenvalue-one condition, and opposing spinors yield a nonzero denominator.",
+    "preparer": "site-publication-d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
+    "reviewer": "site-review-3Q1XYAZo8DYR70NtWDJn6tmwJn_rVO5ch_9Ay4L9CsM",
+    "source_sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538",
+    "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Section Six, page 16, the conjecture following the numerical tests. The configuration space and amplitude are defined in Section Two, pages 3 through 5.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun proposed the connected graph inequality. His Proposition Four point Three proves the bound for stars, and his Theorem Four point Four proves it for paths on two through five vertices.",
+    "revision": "d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
+    "sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538"
+  },
+  "source_digest": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538",
+  "sources": {
+    "README.md": {
+      "sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G.Connected →\n    ∀ (x : Fin n → Fin 3 → ℝ), (∀ i j, G.Adj i j → x i ≠ x j) →\n      let Dart := {d : Fin n × Fin n // G.Adj d.1 d.2}\n      letI : Fintype Dart := Fintype.ofFinite Dart\n      let reverse : Dart → Dart := fun d => ⟨(d.val.2, d.val.1), G.symm d.property⟩\n      let orientedEdges : Finset Dart :=\n        Finset.univ.filter (fun d => d.val.1 < d.val.2)\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter (fun σ => ∀ d : Dart, (σ d).val.1 = d.val.1)\n      let displacement : Dart → Fin 3 → ℝ := fun d k => x d.val.2 k - x d.val.1 k\n      let direction : Dart → Fin 3 → ℝ := fun d k =>\n        displacement d k / Real.sqrt\n          (displacement d 0 ^ 2 + displacement d 1 ^ 2 + displacement d 2 ^ 2)\n      let isUnitSpinor : Dart → (ℂ × ℂ) → Prop := fun d z =>\n        let a := Complex.ofReal (direction d 0)\n        let b := Complex.ofReal (direction d 1)\n        let c := Complex.ofReal (direction d 2)\n        Complex.normSq z.1 + Complex.normSq z.2 = 1 ∧\n          c * z.1 + (a - Complex.I * b) * z.2 = z.1 ∧\n          (a + Complex.I * b) * z.1 - c * z.2 = z.2\n      let bracket : (ℂ × ℂ) → (ℂ × ℂ) → ℂ := fun u v => u.1 * v.2 - u.2 * v.1\n      ∀ (ψ : Dart → ℂ × ℂ), (∀ d, isUnitSpinor d (ψ d)) →\n        let numerator := sourcePermutations.sum (fun σ =>\n          orientedEdges.prod (fun d => bracket (ψ (σ d)) (ψ (σ (reverse d)))))\n        let denominator := orientedEdges.prod (fun d => bracket (ψ d) (ψ (reverse d)))\n        (1 : ℝ) ≤ Complex.re (numerator / denominator)\n",
+    "state": "preparing",
+    "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
+  },
+  "target_id": "proposition"
+}

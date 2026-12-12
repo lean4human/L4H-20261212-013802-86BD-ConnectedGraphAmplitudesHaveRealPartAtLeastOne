@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single vertex gives a connected graph with a vacuous adjacency condition. The Mathlib connectedness condition requires a nonempty graph, and the edgeless amplitude is one by the empty product convention.",
+      "clause": "graph-and-configuration",
+      "conclusion": "The configuration domain feeds the lower bound on the real part of the amplitude for every connected graph and every allowed placement.",
+      "definitions": "Fin n labels a finite vertex set and Fin 3 to the real numbers represents three real coordinates. SimpleGraph supplies symmetric, loopless adjacency.",
+      "dependencies": "Section Two defines the configuration space using separation on edges. A finite vertex set can be relabeled by Fin n, with the amplitude transported by Section Two and Corollary Two point Three.",
+      "hypotheses": "Graph connectedness and separation of the endpoints of each adjacent pair are the two graph and placement guards. A pair of nonadjacent vertices may have equal positions.",
+      "nonvacuity": "Putting each vertex label in the first coordinate and zero in the other two gives allowed configurations. The singleton graph also has admissible placements.",
+      "quantifiers": "The size ranges over all natural numbers and the graph ranges over all simple graphs on that size of vertex set. Each connected graph is tested at every admissible placement.",
+      "scope_and_credit": "Malkoun asks the question for finite undirected simple graphs in Section Six. The sample sizes and globally distinct points in the simulations describe the numerical experiment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex contributes no darts. For a connected singleton the dart type is empty and its permutation group consists of the identity.",
+      "clause": "darts-reversal-and-permutations",
+      "conclusion": "The numerator sums over exactly the source-preserving permutations, with each term acting on both darts of every oriented edge.",
+      "definitions": "Dart is the set of ordered neighboring pairs. Reversal exchanges endpoints by graph symmetry, and sourcePermutations enumerates the group on this same set of darts.",
+      "dependencies": "Section Two, page four, defines the dart set and the group, and gives the action that supplies the vector at the permuted index.",
+      "hypotheses": "Symmetry of adjacency makes reversal well-defined. Irreflexive adjacency means that reversing a dart changes it, and the graph has one undirected edge for each such pair.",
+      "nonvacuity": "The identity is retained by the filter for every graph. Symmetric adjacency gives two distinct darts for every undirected edge.",
+      "quantifiers": "The dart subtype ranges over all ordered adjacent pairs. The permutation filter tests every dart and keeps the permutations that preserve the source of each one.",
+      "scope_and_credit": "Malkoun uses source-preserving permutations of darts. This definition applies to connected graphs including ones with cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When both planar coordinates vanish the Pauli matrix is diagonal and still has a unit eigenvector. Reversal negates the direction and switches the eigenvalue on the original matrix.",
+      "clause": "directions-and-spinors",
+      "conclusion": "The pointwise constraints produce exactly the normalized spinors used by the amplitude. Phase cancellation identifies all allowed families with the same complex amplitude.",
+      "definitions": "The displacement is target minus source, divided by its Euclidean length. The two equalities are the rows of the Pauli matrix equation with eigenvalue one.",
+      "dependencies": "Section Two, equations one through five, fixes the coordinate signs and the choice of eigenvalue. Equation eight and the contraction formula remove phase dependence.",
+      "hypotheses": "Adjacent vertices lie at distinct positions, which makes each dart displacement nonzero. The spinor condition includes the sum of the two squared complex norms equal to one.",
+      "nonvacuity": "The Pauli matrix of a unit direction is Hermitian with eigenvalues plus and minus one. Selecting a unit eigenvector separately on every dart gives an admissible family.",
+      "quantifiers": "Every dart has its own normalized direction. The full target tests all families of complex pairs satisfying the pointwise unit and eigenvector equations.",
+      "scope_and_credit": "The pointwise spinor condition expands Malkoun’s definition. It permits every allowed phase of each normalized eigenvector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty edge set gives the empty orientation set and products of value one. A one-edge graph contributes one determinant factor in each product.",
+      "clause": "edge-orientation-and-bilinear-form",
+      "conclusion": "Every oriented edge contributes one determinant. Flipping its direction swaps the order of both bracket arguments and changes both the numerator and denominator by the same sign.",
+      "definitions": "The endpoint label order retains exactly the smaller-to-larger dart. The Lean bracket is the first coordinate times the second coordinate of the other vector, minus the reversed product.",
+      "dependencies": "Section Two, equations seven and eight, specifies the alternating form and the chosen orientation. Equation thirteen explains cancellation of orientation signs.",
+      "hypotheses": "A simple graph has distinct edge endpoints with a strict total order on their labels. The form uses multiplication in the complex numbers without conjugation.",
+      "nonvacuity": "The endpoint comparison chooses exactly one dart in each reverse pair. Opposite direction spinors are independent, so their determinant is nonzero.",
+      "quantifiers": "One dart is selected from each undirected edge. The alternating bilinear form applies to any two complex column vectors.",
+      "scope_and_credit": "The endpoint order is a concrete realization of Malkoun’s arbitrary orientation. The quotient is invariant under changing these choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton both products are empty and the unique permutation contributes one, giving an amplitude of one. Changing the orientation signs leaves the quotient invariant.",
+      "clause": "normalized-amplitude",
+      "conclusion": "The quotient of the two complex expressions is the amplitude of the placed graph, using the tensor normalization and unscaled permutation sum of the paper.",
+      "definitions": "The numerator is the unweighted sum of products of contracted brackets. The denominator is the product of the original edge brackets with the same endpoint order.",
+      "dependencies": "Section Two, equations seven to nine and thirteen, gives the determinant, tensor denominator, permutation sum and successive contractions. Linearity expands them into the frozen quotient.",
+      "hypotheses": "The pointwise Pauli equations make reverse-direction spinors orthogonal. The denominator is therefore a product of nonzero determinants for every admissible family.",
+      "nonvacuity": "For a nonempty edge set the admissible spinors exist and the normalizing product is nonzero. Each permuted term contains exactly one factor of every dart spinor across its bracket arguments.",
+      "quantifiers": "For each family of unit spinors, the numerator ranges over all source-preserving permutations and all selected darts. The denominator ranges over the same selected darts without a permutation.",
+      "scope_and_credit": "The expansion gives Malkoun’s graph amplitude on the entire configuration space and agrees with his equivalent tensor definition in equation twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton gives equality. Disconnected graphs are outside the hypothesis and the disjoint-union argument on page sixteen explains the need for connectedness.",
+      "clause": "universal-real-part-bound",
+      "conclusion": "The source writes the real part of the amplitude greater than or equal to one. The Lean comparison puts one on the left of a less-than-or-equal relation.",
+      "definitions": "Complex.re takes the real part of the normalized amplitude. The left side of the Lean comparison is the real number one.",
+      "dependencies": "The mathematical correspondence uses the definitions in Section Two. Proposition Two point Eight explains the discussion of disconnected graphs and is not a hypothesis of the bound.",
+      "hypotheses": "The source assumes connectedness and membership in the graph configuration space. The frozen target implements both guards and describes valid unit spinors explicitly.",
+      "nonvacuity": "There are connected graphs and allowed placements, and every such placement has admissible spinor choices with well-defined amplitude.",
+      "quantifiers": "For every size, every connected simple graph of that size and every admissible placement, the inequality holds for every allowed spinor family of the placement.",
+      "scope_and_credit": "Joseph Malkoun first states this conjecture after the numerical results on page sixteen of the cited version and repeats it after the disjoint-union argument. The paper establishes only special connected families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "194e67cfdd5158910c893a4a5cd1532a8170c504bef05607254d87ee934719da",
+  "repository": "lean4human/L4H-20261212-013802-86BD-ConnectedGraphAmplitudesHaveRealPartAtLeastOne",
+  "reviewer_operation": "site-review-3Q1XYAZo8DYR70NtWDJn6tmwJn_rVO5ch_9Ay4L9CsM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six of the fixed paper asks a universal real-part bound for connected graphs and explicitly applies it to every configuration in the space defined in Section Two. The frozen README and target cover the graph class, the placement guard, the oriented darts, the Pauli spinor choices, the source-preserving permutations, the contraction and its normalization, and the comparison with one. The finite labeling is harmless by relabeling, the spinor quantification is nonvacuous, and the normalized value is independent of the choices. The source supplies results for stars and short paths while posing the full connected graph claim as open.",
+  "source_digest": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538",
+  "target_id": "proposition"
+}
