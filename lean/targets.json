@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013802-86BD-ConnectedGraphAmplitudesHaveRealPartAtLeastOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a configuration $x$ of a graph $G$, define $A_G(x)$ as follows. Let $S_G$ be the set of ordered pairs $(u,v)$ with $\\{u,v\\}\\in E$. For $d=(u,v)\\in S_G$, write $\\bar d=(v,u)$ and set $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$. Choose $\\psi_d\\in\\mathbb C^2$ of norm one satisfying\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$\nLet $P_G$ be the group of permutations of $S_G$ that preserve the first vertex of every pair. Choose a set $\\Delta\\subseteq S_G$ containing one direction for each edge. For column vectors $z,w\\in\\mathbb C^2$, put $\\omega(z,w)=z_1w_2-z_2w_1$. The amplitude is\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n      \\prod_{d\\in\\Delta}\\omega(\\psi_{\\sigma(d)},\\psi_{\\sigma(\\bar d)})}\n     {\\displaystyle\\prod_{d\\in\\Delta}\\omega(\\psi_d,\\psi_{\\bar d})}.\n$$\nFor each edge the opposite directions give orthogonal unit vectors, so the denominator is nonzero. The ratio is independent of the choices of spinor phases and edge directions.\n\nIs $\\operatorname{Re} A_G(x)\\ge 1$ for every connected finite undirected simple graph $G$ and every $x\\in C_G(\\mathbb R^3)$?",
+          "title": "Malkoun’s real-part lower bound for connected graph amplitudes",
+          "value": "The real part bound would extend the tree conjecture to connected graphs with cycles. Together with multiplicativity on disjoint unions, it would also give the modulus bound for every finite simple graph."
+        },
+        "zh": {
+          "statement": "对图 $G$ 的构型 $x$，如下定义 $A_G(x)$。令 $S_G$ 为所有满足 $\\{u,v\\}\\in E$ 的有序对 $(u,v)$ 的集合。对于 $d=(u,v)\\in S_G$，记 $\\bar d=(v,u)$，并令 $(a_d,b_d,c_d)=(x(v)-x(u))/\\lVert x(v)-x(u)\\rVert$。选取单位向量 $\\psi_d\\in\\mathbb C^2$，使其满足\n$$\n\\begin{pmatrix}\nc_d & a_d-\\mathrm{i}b_d\\\\\na_d+\\mathrm{i}b_d & -c_d\n\\end{pmatrix}\\psi_d=\\psi_d.\n$$\n令 $P_G$ 为 $S_G$ 上保持每个有序对起点的置换群。选取集合 $\\Delta\\subseteq S_G$，使每条边恰有一个方向在其中。对列向量 $z,w\\in\\mathbb C^2$，令 $\\omega(z,w)=z_1w_2-z_2w_1$。图振幅为\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\n      \\prod_{d\\in\\Delta}\\omega(\\psi_{\\sigma(d)},\\psi_{\\sigma(\\bar d)})}\n     {\\displaystyle\\prod_{d\\in\\Delta}\\omega(\\psi_d,\\psi_{\\bar d})}.\n$$\n同一条边的两个方向给出相互正交的单位向量，因此分母非零。该比值与旋量相位和边方向的选取无关。\n\n对每个连通有限无向简单图 $G$ 和每个 $x\\in C_G(\\mathbb R^3)$，是否都有 $\\operatorname{Re} A_G(x)\\ge 1$？",
+          "title": "Malkoun 的连通图振幅实部下界猜想",
+          "value": "实部下界若成立，树的猜想就可推广到含环的连通图。结合振幅在不交并下的乘法性，还可推出所有有限简单图的振幅模下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Section Six, page 16, the conjecture following the numerical tests. The configuration space and amplitude are defined in Section Two, pages 3 through 5.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun proposed the connected graph inequality. His Proposition Four point Three proves the bound for stars, and his Theorem Four point Four proves it for paths on two through five vertices.",
+        "revision": "d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
+        "sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538"
+      },
+      "state": "preparing",
+      "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
+    }
+  }
 }
