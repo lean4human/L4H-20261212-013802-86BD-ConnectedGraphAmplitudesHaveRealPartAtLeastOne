@@ -24,6 +24,30 @@
           "value": "实部下界若成立，树的猜想就可推广到含环的连通图。结合振幅在不交并下的乘法性，还可推出所有有限简单图的振幅模下界。"
         }
       },
+      "review": {
+        "boundary_cases": "For a connected graph with one vertex the empty edge products equal one. The empty graph contributes no connected instance and would give amplitude one under the same product convention. Nonadjacent vertices may coincide.",
+        "correspondence": {
+          "conclusion": "The real part of the normalized complex amplitude is at least one for each admissible configuration of every connected finite simple graph.",
+          "correspondence": "The ordered vertex subtype, reversal and source-preserving filter realize the dart combinatorics. The complex component equations expand the Pauli eigenvector equation, and the products of brackets are the ordered edge contractions.",
+          "definitions": "Section Two fixes the graph configuration space, the directed edges, the Pauli spinors, and the normalized symmetrization followed by edge contraction. The target writes the same operation as a ratio of finite sums and products.",
+          "hypotheses": "The graph is connected, finite, undirected and simple, and the endpoints of every edge have different positions. The pointwise spinor guard states the unit norm and eigenvalue-one equations needed to compute the amplitude.",
+          "reviewer": "site-review-3Q1XYAZo8DYR70NtWDJn6tmwJn_rVO5ch_9Ay4L9CsM",
+          "scope": "The statement ranges over all finite sizes and all allowed placements. Malkoun poses it as a conjecture about connected graphs, with the tree conjecture as a restriction and the modulus and nonvanishing conjectures as separate claims.",
+          "source_statement": "The fixed source is Joseph Malkoun’s third arXiv version, Section Six, page sixteen. The connected graph real-part inequality follows the numerical tests and is posed again after the disjoint-union argument."
+        },
+        "dependencies": "The target imports Mathlib. The source correspondence uses Section Two for the spinors and contractions and Corollary Two point Three for relabeling. The inequality is the open question in Section Six.",
+        "domains": "The finite label set represents arbitrary finite vertices. Placements are triples of real numbers, and the unit spinors are pairs of complex numbers.",
+        "evidence": {
+          "audit_sha256": "55d6c315fb9f75ba2d7ed83febcaed4755fdb92df54c2fa04a391b78d73301b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "194e67cfdd5158910c893a4a5cd1532a8170c504bef05607254d87ee934719da"
+        },
+        "nonvacuity": "Any connected finite simple graph has a configuration from distinct vertex labels on a line. Every allowed configuration admits unit spinors by the eigenvalue-one condition, and opposing spinors yield a nonzero denominator.",
+        "preparer": "site-publication-d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
+        "reviewer": "site-review-3Q1XYAZo8DYR70NtWDJn6tmwJn_rVO5ch_9Ay4L9CsM",
+        "source_sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538",
+        "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "d4cf6ea7bc3bb883af1b8212159cfe9128c4049c",
         "sha256": "619ac3ab78dc3c47aa68ea962247ef61bbaefc7ced5f8dcc5775362f02a50538"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec09defd4ca6a2f601856f28c355d210de0f17aeb05c9cb4e4f46970a0a1d8b5"
     }
   }
